@@ -1797,3 +1797,38 @@ body:not(.native-scrollbars) .kanban-plugin__scroll-container::-webkit-scrollbar
   background-color: color-mix(in srgb, var(--ek-color) 18%, var(--background-secondary));
   border-radius: var(--radius-m) var(--radius-m) 0 0;
 }
+
+.menu-item .ek-color-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 2px 0;
+  max-width: 168px;
+}
+
+.menu-item .ek-color-swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  background-color: var(--ek-color);
+  border: 1px solid var(--background-modifier-border);
+  cursor: pointer;
+}
+
+.menu-item .ek-color-swatch:hover {
+  box-shadow: 0 0 0 2px var(--background-modifier-border-hover);
+}
+
+.menu-item .ek-color-swatch.is-active {
+  box-shadow: 0 0 0 2px var(--interactive-accent);
+}
+
+.menu-item .ek-color-swatch.ek-color-none {
+  background: linear-gradient(
+    to top left,
+    transparent 45%,
+    var(--text-faint) 47%,
+    var(--text-faint) 53%,
+    transparent 55%
+  );
+}

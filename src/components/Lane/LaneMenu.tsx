@@ -2,6 +2,7 @@ import update from 'immutability-helper';
 import { Menu, Platform } from 'obsidian';
 import { Dispatch, StateUpdater, useContext, useEffect, useMemo, useState } from 'preact/hooks';
 import { Path } from 'src/dnd/types';
+import { addEkColorSwatches } from 'src/enhanced/colorMenu';
 import { defaultSort } from 'src/helpers/util';
 import { t } from 'src/lang/helpers';
 import { lableToName } from 'src/parsers/helpers/inlineMetadata';
@@ -100,7 +101,16 @@ export function useSettingsMenu({ setEditState, path, lane }: UseSettingsMenuPar
           .setIcon('lucide-archive')
           .setTitle(t('Archive cards'))
           .onClick(() => setConfirmAction('archive-items'));
-      })
+      });
+
+    addEkColorSwatches(menu, lane.data.color, (slug) => {
+      boardModifiers.updateLane(
+        path,
+        update(lane, { data: { color: { $set: slug ?? undefined } } })
+      );
+    });
+
+    menu
       .addSeparator()
       .addItem((i) => {
         i.setIcon('arrow-left-to-line')

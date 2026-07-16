@@ -3,6 +3,7 @@ import { Menu, Platform, TFile, TFolder } from 'obsidian';
 import { Dispatch, StateUpdater, useCallback } from 'preact/hooks';
 import { StateManager } from 'src/StateManager';
 import { Path } from 'src/dnd/types';
+import { addEkColorSwatches } from 'src/enhanced/colorMenu';
 import { moveEntity } from 'src/dnd/util/data';
 import { t } from 'src/lang/helpers';
 
@@ -48,6 +49,13 @@ export function useItemMenu({
         i.setIcon('lucide-edit')
           .setTitle(t('Edit card'))
           .onClick(() => setEditState(coordinates));
+      });
+
+      addEkColorSwatches(menu, item.data.color, (slug) => {
+        boardModifiers.updateItem(
+          path,
+          update(item, { data: { color: { $set: slug ?? undefined } } })
+        );
       });
 
       menu

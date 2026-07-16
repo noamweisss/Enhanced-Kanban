@@ -2,9 +2,11 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+Always use caveman mode (`/caveman full`) when responding in this repo.
+
 ## What this is
 
-Obsidian plugin. Fork of obsidian-kanban (git remote `upstream`), local-only repo, no origin. Adds card/column colors ("enhanced" features). Never enable alongside original Kanban plugin — both register same `kanban` view type.
+Obsidian plugin. GitHub fork of obsidian-kanban: `origin` = https://github.com/noamweisss/Enhanced-Kanban, `upstream` = obsidian-community/obsidian-kanban. Adds card/column colors ("enhanced" features). Never enable alongside original Kanban plugin — both register same `kanban` view type.
 
 ## Commands
 

@@ -20,6 +20,7 @@ export interface LaneData {
   dom?: HTMLDivElement;
   forceEditMode?: boolean;
   sorted?: LaneSort | string;
+  color?: string;
 }
 
 export interface DataKey {
@@ -87,6 +88,7 @@ export interface ItemData {
   titleSearchRaw: string;
   metadata: ItemMetadata;
   forceEditMode?: boolean;
+  color?: string;
 }
 
 export interface ErrorReport {

@@ -5,6 +5,7 @@ import { toString } from 'mdast-util-to-string';
 import { stringifyYaml } from 'obsidian';
 import { KanbanSettings } from 'src/Settings';
 import { StateManager } from 'src/StateManager';
+import { appendEkColor, ekColorComment, extractEkColor } from 'src/enhanced/colorComment';
 import { generateInstanceId } from 'src/components/helpers';
 import {
   Board,
@@ -89,8 +90,13 @@ export function listItemToItemData(stateManager: StateManager, md: string, item:
     }
   );
 
+  const { text: rawWithoutColor, color: ekColor } = extractEkColor(
+    removeBlockId(dedentNewLines(replaceBrs(itemContent)))
+  );
+
   const itemData: ItemData = {
-    titleRaw: removeBlockId(dedentNewLines(replaceBrs(itemContent))),
+    titleRaw: rawWithoutColor,
+    color: ekColor,
     blockId: undefined,
     title: '',
     titleSearch,
@@ -117,6 +123,17 @@ export function listItemToItemData(stateManager: StateManager, md: string, item:
     },
     (node, i, parent) => {
       const genericNode = node as ValueNode;
+
+      if (
+        genericNode.type === 'html' &&
+        /^<!--ek-color:[a-z]+-->$/.test((genericNode as any).value)
+      ) {
+        title = markRangeForDeletion(title, {
+          start: node.position.start.offset - itemBoundary.start,
+          end: node.position.end.offset - itemBoundary.start,
+        });
+        return true;
+      }
 
       if (genericNode.type === 'blockid') {
         itemData.blockId = genericNode.value;
@@ -337,6 +354,7 @@ export function updateItemContent(stateManager: StateManager, oldItem: Item, new
 
   const ast = parseFragment(stateManager, md);
   const itemData = listItemToItemData(stateManager, md, (ast.children[0] as List).children[0]);
+  if (itemData.color === undefined) itemData.color = oldItem.data.color;
   const newItem = update(oldItem, {
     data: {
       $set: itemData,
@@ -401,13 +419,15 @@ export function reparseBoard(stateManager: StateManager, board: Board) {
 }
 
 function itemToMd(item: Item) {
-  return `- [${item.data.checkChar}] ${addBlockId(indentNewLines(item.data.titleRaw), item)}`;
+  const titleRaw = appendEkColor(item.data.titleRaw, item.data.color);
+  return `- [${item.data.checkChar}] ${addBlockId(indentNewLines(titleRaw), item)}`;
 }
 
 function laneToMd(lane: Lane) {
   const lines: string[] = [];
 
-  lines.push(`## ${replaceNewLines(laneTitleWithMaxItems(lane.data.title, lane.data.maxItems))}`);
+  const heading = replaceNewLines(laneTitleWithMaxItems(lane.data.title, lane.data.maxItems));
+  lines.push(`## ${heading}${lane.data.color ? ` ${ekColorComment(lane.data.color)}` : ''}`);
 
   lines.push('');
 

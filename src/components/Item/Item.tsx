@@ -12,6 +12,7 @@ import {
 import { Droppable, useNestedEntityPath } from 'src/dnd/components/Droppable';
 import { DndManagerContext } from 'src/dnd/components/context';
 import { useDragHandle } from 'src/dnd/managers/DragManager';
+import { ekColorToHex } from 'src/enhanced/palette';
 import { frontmatterKey } from 'src/parsers/common';
 
 import { KanbanContext, SearchContext } from '../context';
@@ -148,6 +149,7 @@ export const DraggableItem = memo(function DraggableItem(props: DraggableItemPro
 
   const isMatch = search?.query ? innerProps.item.data.titleSearch.includes(search.query) : false;
   const classModifiers: string[] = getItemClassModifiers(innerProps.item);
+  const ekColor = ekColorToHex(innerProps.item.data.color);
 
   return (
     <div
@@ -157,7 +159,11 @@ export const DraggableItem = memo(function DraggableItem(props: DraggableItemPro
       }}
       className={c('item-wrapper')}
     >
-      <div ref={elementRef} className={classcat([c('item'), ...classModifiers])}>
+      <div
+        ref={elementRef}
+        className={classcat([c('item'), ...classModifiers, ekColor ? 'ek-has-color' : ''])}
+        style={ekColor ? { '--ek-color': ekColor } : undefined}
+      >
         {props.isStatic ? (
           <ItemInner
             {...innerProps}

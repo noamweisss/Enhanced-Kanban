@@ -1,5 +1,6 @@
 import { Stat } from 'obsidian';
 import { Item } from 'src/components/types';
+import { extractEkColor } from 'src/enhanced/colorComment';
 
 export interface FileAccessor {
   isEmbed: boolean;
@@ -60,8 +61,11 @@ export function dedentNewLines(str: string) {
 export function parseLaneTitle(str: string) {
   str = replaceBrs(str);
 
-  const match = str.match(/^(.*?)\s*\((\d+)\)$/);
-  if (match == null) return { title: str, maxItems: 0 };
+  const { text, color } = extractEkColor(str);
+  str = text;
 
-  return { title: match[1], maxItems: Number(match[2]) };
+  const match = str.match(/^(.*?)\s*\((\d+)\)$/);
+  if (match == null) return { title: str, maxItems: 0, color };
+
+  return { title: match[1], maxItems: Number(match[2]), color };
 }

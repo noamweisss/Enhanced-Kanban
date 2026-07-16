@@ -5,7 +5,7 @@ import { toString } from 'mdast-util-to-string';
 import { stringifyYaml } from 'obsidian';
 import { KanbanSettings } from 'src/Settings';
 import { StateManager } from 'src/StateManager';
-import { appendEkColor, extractEkColor } from 'src/enhanced/colorComment';
+import { appendEkColor, ekColorComment, extractEkColor } from 'src/enhanced/colorComment';
 import { generateInstanceId } from 'src/components/helpers';
 import {
   Board,
@@ -426,7 +426,8 @@ function itemToMd(item: Item) {
 function laneToMd(lane: Lane) {
   const lines: string[] = [];
 
-  lines.push(`## ${replaceNewLines(laneTitleWithMaxItems(lane.data.title, lane.data.maxItems))}`);
+  const heading = replaceNewLines(laneTitleWithMaxItems(lane.data.title, lane.data.maxItems));
+  lines.push(`## ${heading}${lane.data.color ? ` ${ekColorComment(lane.data.color)}` : ''}`);
 
   lines.push('');
 

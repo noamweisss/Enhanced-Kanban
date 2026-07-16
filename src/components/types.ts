@@ -87,6 +87,7 @@ export interface ItemData {
   titleSearchRaw: string;
   metadata: ItemMetadata;
   forceEditMode?: boolean;
+  color?: string;
 }
 
 export interface ErrorReport {

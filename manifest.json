@@ -1,11 +1,10 @@
 {
-	"id": "obsidian-kanban",
-	"name": "Kanban",
-	"version": "2.0.51",
+	"id": "enhanced-kanban",
+	"name": "Enhanced Kanban",
+	"version": "0.1.0",
 	"minAppVersion": "1.0.0",
-	"description": "Create markdown-backed Kanban boards in Obsidian.",
-	"author": "mgmeyers",
-	"authorUrl": "https://github.com/mgmeyers/obsidian-kanban",
-	"helpUrl": "https://publish.obsidian.md/kanban/Obsidian+Kanban+Plugin",
+	"description": "Markdown-backed Kanban boards with first-class card and column colors. Fork of obsidian-kanban by mgmeyers.",
+	"author": "Noam (fork of mgmeyers/obsidian-kanban)",
+	"authorUrl": "https://github.com/obsidian-community/obsidian-kanban",
 	"isDesktopOnly": false
 }

@@ -1,5 +1,6 @@
 import { appendEkColor, ekColorComment, extractEkColor } from 'src/enhanced/colorComment';
 import { EK_PALETTE, ekColorToHex } from 'src/enhanced/palette';
+import { ekIsRtlText } from 'src/enhanced/rtl';
 import { describe, expect, it } from 'vitest';
 
 describe('palette', () => {
@@ -22,6 +23,32 @@ describe('palette', () => {
     expect(ekColorToHex('red')).toMatch(/^#[0-9a-f]{6}$/);
     expect(ekColorToHex('nope')).toBeUndefined();
     expect(ekColorToHex(undefined)).toBeUndefined();
+  });
+});
+
+describe('ekIsRtlText', () => {
+  it('detects Hebrew as RTL', () => {
+    expect(ekIsRtlText('לתקן את הבאג')).toBe(true);
+  });
+
+  it('detects Arabic as RTL', () => {
+    expect(ekIsRtlText('إصلاح الخطأ')).toBe(true);
+  });
+
+  it('detects English as LTR', () => {
+    expect(ekIsRtlText('Fix login bug')).toBe(false);
+  });
+
+  it('uses first strong directional character (leading digits/symbols skipped)', () => {
+    expect(ekIsRtlText('123 בדיקה')).toBe(true);
+    expect(ekIsRtlText('123 test')).toBe(false);
+    expect(ekIsRtlText('"שלום" world')).toBe(true);
+    expect(ekIsRtlText('hello שלום')).toBe(false);
+  });
+
+  it('empty or neutral-only text is LTR', () => {
+    expect(ekIsRtlText('')).toBe(false);
+    expect(ekIsRtlText('123 !?')).toBe(false);
   });
 });
 

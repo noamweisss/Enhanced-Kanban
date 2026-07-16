@@ -1793,6 +1793,12 @@ body:not(.native-scrollbars) .kanban-plugin__scroll-container::-webkit-scrollbar
   border-left: 4px solid var(--ek-color);
 }
 
+// RTL cards (first strong char Hebrew/Arabic): strip follows text alignment.
+.kanban-plugin__item.ek-has-color.ek-rtl {
+  border-left: 1px solid var(--background-modifier-border);
+  border-right: 4px solid var(--ek-color);
+}
+
 .kanban-plugin__lane-header-wrapper.ek-has-color {
   background-color: color-mix(in srgb, var(--ek-color) 18%, var(--background-secondary));
   border-radius: var(--radius-m) var(--radius-m) 0 0;

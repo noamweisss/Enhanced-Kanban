@@ -1,8 +1,10 @@
+import classcat from 'classcat';
 import update from 'immutability-helper';
 import { Menu } from 'obsidian';
 import { memo } from 'preact/compat';
 import { Dispatch, StateUpdater, useCallback, useContext, useEffect, useState } from 'preact/hooks';
 import { useNestedEntityPath } from 'src/dnd/components/Droppable';
+import { ekColorToHex } from 'src/enhanced/palette';
 import { t } from 'src/lang/helpers';
 import { parseLaneTitle } from 'src/parsers/helpers/parser';
 
@@ -127,12 +129,15 @@ export const LaneHeader = memo(function LaneHeader({
     [isCollapsed, setEditState]
   );
 
+  const ekColor = ekColorToHex(lane.data.color);
+
   return (
     <>
       <div
         // eslint-disable-next-line react/no-unknown-property
         onDblClick={onDoubleClick}
-        className={c('lane-header-wrapper')}
+        className={classcat([c('lane-header-wrapper'), ekColor ? 'ek-has-color' : ''])}
+        style={ekColor ? { '--ek-color': ekColor } : undefined}
       >
         <div className={c('lane-grip')} ref={bindHandle}>
           <GripIcon />

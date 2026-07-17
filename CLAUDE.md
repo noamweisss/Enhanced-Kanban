@@ -4,6 +4,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Always use caveman mode (`/caveman full`) when responding in this repo.
 
+After a feature branch is merged, always delete it (local + remote). Note: remote deletion is blocked in Claude Code web sessions (git gateway rejects ref deletes with 403) — delete local, then tell Noam to remove the remote branch at github.com/noamweisss/Enhanced-Kanban/branches.
+
 ## What this is
 
 Obsidian plugin. GitHub fork of obsidian-kanban: `origin` = https://github.com/noamweisss/Enhanced-Kanban, `upstream` = obsidian-community/obsidian-kanban. Adds card/column colors ("enhanced" features). Never enable alongside original Kanban plugin — both register same `kanban` view type.

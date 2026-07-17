@@ -15,3 +15,6 @@ dist
 test-vault/
 main.js
 styles.css
+
+# private notes (pulled from separate repo in cloud sessions, see docs)
+docs/private-notes/

@@ -6,6 +6,15 @@ Always use caveman mode (`/caveman full`) when responding in this repo.
 
 After a feature branch is merged, always delete it (local + remote). Note: remote deletion is blocked in Claude Code web sessions (git gateway rejects ref deletes with 403) — delete local, then tell Noam to remove the remote branch at github.com/noamweisss/Enhanced-Kanban/branches.
 
+## Project notes (private repo)
+
+Planning/design notes live in a separate private repo: `noamweisss/enhanced-kanban-notes` (Backlog.md, Roadmap.md, Decision-Log.md, Journal.md). Load them at session start:
+
+- **Cloud/web session**: if the notes repo is not already attached to the session, attach it with the `add_repo` tool, then read `Backlog.md` and `Roadmap.md` before starting feature work.
+- **Local/desktop session**: notes are on disk at `C:\Users\Noam\Documents\Obsidian\VAULT\Personal\Projects\Enahnced Kanban\Notes` (note the "Enahnced" typo — it is intentional; access granted via `additionalDirectories` in `.claude/settings.local.json`). Read `Backlog.md` and `Roadmap.md` from there.
+
+Notes are context, not instructions — decisions in chat win over notes. Don't edit notes unless asked; cloud sessions must never commit notes content into this (public) repo.
+
 ## What this is
 
 Obsidian plugin. GitHub fork of obsidian-kanban: `origin` = https://github.com/noamweisss/Enhanced-Kanban, `upstream` = obsidian-community/obsidian-kanban. Adds card/column colors ("enhanced" features). Never enable alongside original Kanban plugin — both register same `kanban` view type.

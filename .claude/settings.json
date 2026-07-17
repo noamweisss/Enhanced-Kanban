@@ -15,5 +15,14 @@
     "obsidian@obsidian-skills": true,
     "ui-ux-pro-max@ui-ux-pro-max-skill": true,
     "superpowers@claude-plugins-official": true
+  },
+  "permissions": {
+    "allow": [
+      "mcp__Claude_Code_Remote__add_repo",
+      "mcp__Claude_Code_Remote__register_repo_root",
+      "Bash(git clone --depth 1 https://github.com/noamweisss/enhanced-kanban-notes*)",
+      "Bash(git -C /workspace/enhanced-kanban-notes rev-parse HEAD)"
+    ],
+    "additionalDirectories": ["/workspace/enhanced-kanban-notes"]
   }
 }
